@@ -1,0 +1,16 @@
+#!name=节点面板
+#!desc=Loon 没有 iOS 桌面小组件，这个面板是在 Loon 里点着用的：点“节点面板”，一条通知显示当前节点、IP 健康分、延迟与订阅用量；点“切换节点”循环切换策略组节点；点“切换模式”循环切换直连 / 分流 / 全局代理。实时流量 Loon 脚本没有接口，看不了。
+#!author=楠楠
+#!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+#!tag=节点面板,切换节点,切换模式,工具
+
+[Argument]
+policy_group = input,"节点选择",tag=策略组
+target_node = input,"",tag=指定节点（留空循环切换）
+sub_url = input,"",tag=订阅地址（可选）
+sub_name = input,"订阅",tag=订阅显示名
+
+[Script]
+generic then script("https://raw.githubusercontent.com/Userwenhuaiyang/loon-ip-check/main/loon-panel/mode-switch.js") with tag="切换模式", img_url="arrow.triangle.2.circlepath", timeout=30
+generic then script("https://raw.githubusercontent.com/Userwenhuaiyang/loon-ip-check/main/loon-panel/node-switch.js", {${policy_group}, ${target_node}}) with tag="切换节点", img_url="arrow.triangle.swap.system", timeout=30
+generic then script("https://raw.githubusercontent.com/Userwenhuaiyang/loon-ip-check/main/loon-panel/panel.js", {${policy_group}, ${sub_url}, ${sub_name}}) with tag="节点面板", img_url="speedometer", timeout=30
